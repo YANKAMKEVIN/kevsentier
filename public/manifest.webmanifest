@@ -1,0 +1,18 @@
+{
+  "name": "Kevsentier — routines en petits pas",
+  "short_name": "Kevsentier",
+  "description": "Les routines du quotidien en petits pas illustrés, pour les enfants et leurs parents.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6e9",
+  "theme_color": "#fff6e9",
+  "categories": ["kids", "education", "lifestyle"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
