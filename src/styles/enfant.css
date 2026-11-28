@@ -52,7 +52,7 @@
 .carte-enfant .nom { font-family: var(--titre); font-weight: 800; font-size: 2rem; line-height: 1; margin-top: 4px; }
 .carte-enfant .sous { color: var(--encre-2); font-weight: 700; font-size: 0.9rem; }
 .ligne-etoiles { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.ligne-etoiles .mini { font-size: 0.85rem; font-weight: 700; color: var(--encre-2); }
+.ligne-etoiles .texte-jour { font-size: 0.85rem; font-weight: 700; color: var(--encre-2); }
 
 /* --------------------------- Accueil enfant --------------------------- */
 .ecran-enfant {
@@ -161,12 +161,12 @@
 .astuce { text-align: center; color: var(--encre-2); font-weight: 700; font-size: 0.9rem; padding: 6px var(--gouttiere); }
 
 @media (min-width: 960px) and (orientation: landscape) {
-  .ecran-routine { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr auto auto; column-gap: 24px; padding: 0 24px 24px; }
+  .ecran-routine { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto auto 1fr; align-content: start; column-gap: 24px; padding: 0 24px 24px; }
   .ecran-routine .barre { grid-column: 1 / -1; }
-  .scene { grid-column: 1; grid-row: 2 / 4; align-self: start; border-radius: 34px; }
+  .scene { grid-column: 1; grid-row: 2 / 5; align-self: start; border-radius: 34px; }
   .panneau-tache { grid-column: 2; grid-row: 2; margin: 0; width: 100%; }
-  .bande-taches { grid-column: 2; grid-row: 3; justify-content: flex-start; padding-inline: 0; flex-wrap: wrap; }
-  .astuce { grid-column: 1 / -1; }
+  .bande-taches { grid-column: 2; grid-row: 3; align-self: start; justify-content: flex-start; padding-inline: 0; flex-wrap: wrap; }
+  .astuce { grid-column: 2; grid-row: 4; align-self: start; text-align: left; padding-inline: 0; }
 }
 
 /* ------------------------------ Fête ------------------------------ */

@@ -73,7 +73,7 @@ export const ICONS_MAISON: Partial<Record<IconId, () => string>> = {
     hl('M8 20V44', 2.4),
 
   linge: () =>
-    f('M8 25L16 18Q21 22 26 18L34 25L31 30L28 28V32H14V28L11 30Z', P.ciel) +
+    f('M8 20L16 12Q21 16 26 12L34 20L30 25L27 23V32H15V23L12 25Z', P.ciel) + l('M15 21H27', 2.4, P.cielClair) +
     `<g transform="rotate(18 44 20)">${f('M40 6H48V22Q48 26 52 26H54V32H44Q40 32 40 26Z', P.corail)}${l('M40 11H48', 2.6, P.corailClair)}</g>` +
     f('M8 28H56L51 56Q50.5 58 48 58H16Q13.5 58 13 56Z', P.soleil) +
     sh('M48 29.5H54.5L50 55Q49.5 56.5 47.5 56.5H44Z', 0.14) +

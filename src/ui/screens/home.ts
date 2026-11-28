@@ -27,7 +27,7 @@ export function homeScreen(app: App): Screen {
     ring(ratio, childColor(c), companion(c.companion, list.length > 0 && done === list.length ? 'bravo' : 'content'), 132),
     h('span.nom', null, c.name),
     h('span.sous', null, comp ? `avec ${comp.name}` : ''),
-    h('span.ligne-etoiles', null, stars(f.stars[c.id] ?? 0), h('span.mini', null, list.length ? `${done}/${list.length} aujourd’hui` : 'Journée libre')));
+    h('span.ligne-etoiles', null, stars(f.stars[c.id] ?? 0), h('span.texte-jour', null, list.length ? `${done}/${list.length} aujourd’hui` : 'Journée libre')));
   });
   return {
     el: h('main.ecran-accueil', null,

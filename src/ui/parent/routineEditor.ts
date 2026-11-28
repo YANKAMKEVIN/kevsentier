@@ -35,7 +35,7 @@ export function routineEditor(app: App, routineId: string | null, templateKey?: 
   const renderTasks = (): void => {
     tasksBox.replaceChildren(...draft.tasks.map((t, i) => taskRow(t, i)),
       draft.tasks.length < MAX_TASKS
-        ? h('button.btn.secondaire.ajout-etape', { onclick: () => { draft.tasks.push({ id: '', label: '', icon: 'etoile', minutes: 0 }); renderTasks(); tasksBox.querySelector<HTMLInputElement>('.etape:last-of-type input')?.focus(); } }, art(PLUS_SVG, 'ico-ui'), 'Ajouter une étape')
+        ? h('button.btn.secondaire.ajout-etape', { onclick: () => { draft.tasks.push({ id: '', label: '', icon: 'etoile', minutes: 0 }); renderTasks(); tasksBox.querySelector<HTMLInputElement>('.ligne-etape:last-of-type input')?.focus(); } }, art(PLUS_SVG, 'ico-ui'), 'Ajouter une étape')
         : h('p.petit', null, `${MAX_TASKS} étapes maximum : une routine courte marche mieux.`));
   };
 
@@ -47,15 +47,15 @@ export function routineEditor(app: App, routineId: string | null, templateKey?: 
       play('tap');
       renderTasks();
     };
-    return h('div.etape', { dataset: { index: String(i) } },
+    return h('div.ligne-etape', { dataset: { index: String(i) } },
       h('button.etape-icone', { 'aria-label': `Image de l’étape ${i + 1}`, onclick: () => pickIcon(t) }, icon(t.icon, 'ico')),
       h('input.champ', { type: 'text', maxlength: '40', value: t.label, placeholder: 'Ex. : Je range mon cartable', 'aria-label': `Étape ${i + 1}`, oninput: (e: Event) => { t.label = (e.target as HTMLInputElement).value; } }),
       h('select.champ.minutes', { 'aria-label': 'Minuteur', onchange: (e: Event) => { t.minutes = Number((e.target as HTMLSelectElement).value); } },
         MINUTES.map((m) => h('option', { value: String(m), selected: m === t.minutes }, m === 0 ? 'Sans minuteur' : `${m} min`))),
       h('div.etape-ordre', null,
-        h('button.mini', { 'aria-label': 'Monter', disabled: i === 0, onclick: () => move(-1) }, '↑'),
-        h('button.mini', { 'aria-label': 'Descendre', disabled: i === draft.tasks.length - 1, onclick: () => move(1) }, '↓'),
-        h('button.mini.supprimer', { 'aria-label': 'Supprimer l’étape', onclick: () => { draft.tasks.splice(i, 1); renderTasks(); } }, '×')));
+        h('button.btn-mini', { 'aria-label': 'Monter', disabled: i === 0, onclick: () => move(-1) }, '↑'),
+        h('button.btn-mini', { 'aria-label': 'Descendre', disabled: i === draft.tasks.length - 1, onclick: () => move(1) }, '↓'),
+        h('button.btn-mini.supprimer', { 'aria-label': 'Supprimer l’étape', onclick: () => { draft.tasks.splice(i, 1); renderTasks(); } }, '×')));
   };
 
   const pickIcon = (t: Task): void => {
@@ -107,7 +107,7 @@ export function routineEditor(app: App, routineId: string | null, templateKey?: 
   root.append(
     topbar(existing ? 'Modifier la routine' : 'Nouvelle routine', { back: () => app.back() }),
     h('div.formulaire', null,
-      h('label.etiquette', null, 'Nom', h('input.champ#titre-routine', { type: 'text', maxlength: '30', value: draft.title, placeholder: 'Ex. : Le matin', oninput: (e: Event) => { draft.title = (e.target as HTMLInputElement).value; } })),
+      h('label.etiquette', null, 'Nom', h('input.champ', { id: 'titre-routine', type: 'text', maxlength: '30', value: draft.title, placeholder: 'Ex. : Le matin', oninput: (e: Event) => { draft.title = (e.target as HTMLInputElement).value; } })),
       h('div.deux-colonnes', null,
         h('label.etiquette', null, 'Heure', h('input.champ', { type: 'time', value: draft.time, onchange: (e: Event) => { draft.time = (e.target as HTMLInputElement).value || draft.time; } })),
         h('div.etiquette', null, 'Jours', days)),

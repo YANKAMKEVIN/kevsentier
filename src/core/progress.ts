@@ -1,8 +1,11 @@
-import { minutesOfDay, weekdayOf } from './dates';
+import { dayKeyOf, minutesOfDay, weekdayOf } from './dates';
 import type { DayKey, Family, Routine, RoutineLog } from './types';
 
 /** Routines prévues pour cet enfant ce jour-là, triées par heure. */
 export function routinesFor(f: Family, childId: string, day: DayKey): Routine[] {
+  // Avant l'arrivée de l'enfant dans l'appli, rien n'était prévu (ni raté).
+  const child = f.children.find((c) => c.id === childId);
+  if (child && child.createdAt > 0 && day < dayKeyOf(child.createdAt, f.settings.dayStartHour)) return [];
   const wd = weekdayOf(day);
   return f.routines
     .filter((r) => r.childIds.includes(childId) && r.days[wd] === true && r.tasks.length > 0)

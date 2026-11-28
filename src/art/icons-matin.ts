@@ -104,7 +104,7 @@ export const ICONS_MATIN: Partial<Record<IconId, () => string>> = {
 
   coiffer: () =>
     kidHead(24, 42, 17) +
-    `<g transform="rotate(-28 44 21)">` +
+    `<g transform="translate(-3 3) rotate(-28 44 21)">` +
     f('M30 14Q30 11 33 11H55Q58 11 58 14V31H30Z', P.rose) +
     l('M34 21V31M38 21V31M42 21V31M46 21V31M50 21V31M54 21V31', 2) +
     l('M33 15H55', 2.4, P.roseClair) +

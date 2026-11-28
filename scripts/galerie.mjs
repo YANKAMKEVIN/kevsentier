@@ -1,4 +1,3 @@
-/* global console, process */
 /**
  * Planche-galerie de toute la direction artistique Kevsentier.
  * Bundle src/art/index.ts avec esbuild (fourni par vite), puis rend des PNG

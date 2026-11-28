@@ -156,8 +156,8 @@ try {
   await tap(`.carte-parent[data-routine="${matin.id}"]`);
   await page.fill('#titre-routine', 'Matin malin');
   await tapText('Ajouter une étape');
-  await page.locator('.etape').last().locator('input').fill('Je bois un verre d’eau');
-  await page.locator('.etape').last().locator('.etape-icone').click();
+  await page.locator('.ligne-etape').last().locator('input').fill('Je bois un verre d’eau');
+  await page.locator('.ligne-etape').last().locator('.etape-icone').click();
   await tap('.grille-icones [data-icone="eau"]');
   await shot('16_edition_routine');
   await tap('.enregistrer');

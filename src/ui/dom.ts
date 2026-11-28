@@ -49,7 +49,7 @@ export function qs<T extends Element = HTMLElement>(root: ParentNode, sel: strin
 }
 
 export function plural(n: number, one: string, many: string): string {
-  return `${n} ${n > 1 || n === 0 ? many : one}`;
+  return `${n} ${n > 1 ? many : one}`;
 }
 
 /** Retour haptique léger si disponible (Android). */

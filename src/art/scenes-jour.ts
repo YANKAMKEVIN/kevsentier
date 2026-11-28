@@ -111,7 +111,7 @@ export function etude(u: string, path: string): SceneArt {
     `<g transform="translate(84 30)"><rect x="360" y="246" width="56" height="12" rx="3" fill="${P.lilas}"/><rect x="364" y="234" width="48" height="12" rx="3" fill="${P.menthe}"/><rect x="358" y="222" width="52" height="12" rx="3" fill="${P.corail}"/>` +
     `<path d="M366 228H402M370 240H404M366 252H408" stroke="#fff" stroke-width="2" opacity=".6"/></g>` +
     flower(244, 266, 1.1, P.rose) +
-    flower(470, 266, 1, P.soleil, P.corail) +
+    flower(318, 262, 1, P.soleil, P.corail) +
     flower(720, 290, 1.1, P.lilas) +
     grass(300, 352, '#6fb65f') +
     grass(560, 314, '#6fb65f') +

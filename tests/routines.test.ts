@@ -129,3 +129,11 @@ describe('routines du jour', () => {
     expect(JSON.stringify(f)).toBe(before);
   });
 });
+
+describe('arrivée de l’enfant', () => {
+  it('les jours avant sa création ne comptent ni comme prévus ni comme ratés', () => {
+    const { f, childId } = famille();
+    expect(routinesFor(f, childId, addDays(DAY0, -1))).toEqual([]);
+    expect(dayStatus(f, childId, addDays(DAY0, -3))).toBe('libre');
+  });
+});
